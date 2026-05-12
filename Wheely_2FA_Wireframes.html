@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wheely — 2FA Wireframes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1a1a;
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    color: #fff;
+    padding: 40px 20px 80px;
+  }
+
+  h1.page-title {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C4922A;
+    margin-bottom: 6px;
+  }
+  p.page-subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+    margin-bottom: 50px;
+  }
+
+  /* Flow labels */
+  .flow-label {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C4922A;
+    margin-bottom: 24px;
+    margin-top: 60px;
+  }
+  .flow-label:first-of-type { margin-top: 0; }
+
+  /* Phone grid */
+  .flow-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .screen-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  /* Arrow between phones */
+  .arrow {
+    display: flex;
+    align-items: center;
+    color: #444;
+    font-size: 20px;
+    padding-top: 60px;
+    align-self: flex-start;
+    margin-top: 100px;
+  }
+
+  /* Phone shell */
+  .phone {
+    width: 220px;
+    height: 476px;
+    background: #fff;
+    border-radius: 36px;
+    border: 6px solid #2a2a2a;
+    box-shadow: 0 0 0 2px #444, 0 20px 60px rgba(0,0,0,0.6);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* Status bar */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 18px 4px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .status-bar .time { color: #111; font-size: 10px; font-weight: 700; }
+  .status-bar .icons { color: #111; font-size: 8px; letter-spacing: 1px; }
+
+  /* Notch */
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 70px; height: 20px;
+    background: #2a2a2a;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+  }
+
+  /* ============ SCREEN TYPES ============ */
+
+  /* 1. Splash */
+  .screen-splash {
+    height: 100%;
+    background: linear-gradient(175deg, #d4a96a 0%, #7a4a1e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 40px;
+  }
+  .screen-splash .splash-img {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(160deg, #c8a97a 0%, #3d1f06 80%);
+    opacity: 0.9;
+  }
+  .screen-splash .splash-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    color: #fff;
+  }
+  .screen-splash .splash-text h2 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .screen-splash .splash-text p {
+    font-size: 10px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px;
+  }
+  .splash-down {
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+    margin-top: 8px;
+  }
+
+  /* 2. Sign-in (golden) */
+  .screen-signin {
+    height: 100%;
+    background: #C4922A;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px 20px;
+  }
+  .screen-signin .si-title {
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #2a1800;
+    text-align: center;
+    margin-top: 14px;
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+  .si-input {
+    border: 1.5px solid rgba(60,30,0,0.5);
+    border-radius: 4px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    margin-bottom: 10px;
+  }
+  .si-input .code {
+    font-size: 10px;
+    font-weight: 700;
+    color: #2a1800;
+    white-space: nowrap;
+  }
+  .si-input input-mock {
+    font-size: 10px;
+    color: rgba(60,30,0,0.5);
+    letter-spacing: 1px;
+  }
+  .si-input .divider-v {
+    width: 1px; height: 14px;
+    background: rgba(60,30,0,0.3);
+    margin: 0 4px;
+  }
+  .si-terms {
+    font-size: 8px;
+    color: rgba(60,30,0,0.7);
+    line-height: 1.5;
+    margin-bottom: auto;
+  }
+  .si-terms u { color: rgba(60,30,0,0.9); }
+  .btn-continue {
+    width: 100%;
+    padding: 13px;
+    background: rgba(60,30,0,0.2);
+    border: none;
+    border-radius: 4px;
+    color: rgba(60,30,0,0.5);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .btn-continue.active {
+    background: #2a1800;
+    color: #C4922A;
+  }
+
+  /* 3. Home (map screen) */
+  .screen-home {
+    height: 100%;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px 6px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+  .home-nav .menu { font-size: 14px; color: #111; }
+  .home-nav .brand {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #111;
+  }
+  .home-nav .spacer { width: 14px; }
+  .map-area {
+    flex: 1;
+    background: #e8e4dc;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Simple map grid lines */
+  .map-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(#ccc 1px, transparent 1px),
+      linear-gradient(90deg, #ccc 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.3;
+  }
+  .map-pin {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px; height: 12px;
+    background: #2563eb;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+    z-index: 2;
+  }
+  .map-eta {
+    position: absolute;
+    top: calc(50% - 36px);
+    left: calc(50% - 24px);
+    width: 48px; height: 48px;
+    background: #C4922A;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .map-eta span { font-size: 6px; font-weight: 500; letter-spacing: 1px; }
+  .map-road {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 18px;
+    background: #d4cfc5;
+    transform: translateX(-50%) rotate(8deg) scaleY(1.5);
+    z-index: 1;
+  }
+  .home-bottom {
+    background: #fff;
+    padding: 10px 14px 14px;
+    border-top: 1px solid #eee;
+  }
+  .pickup-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 7px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 4px;
+  }
+  .pickup-addr {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 2px;
+  }
+  .pickup-post { font-size: 9px; color: #999; margin-bottom: 10px; }
+  .service-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .svc {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+    padding-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .svc.active {
+    color: #C4922A;
+    border-bottom: 2px solid #C4922A;
+    font-weight: 700;
+  }
+  .btn-black {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 11px;
+    border-radius: 3px;
+    text-align: center;
+  }
+
+  /* 4. Enrolment prompt (golden bg, full-screen sheet style) */
+  .screen-enrol {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .enrol-top {
+    background: #fff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 20px 20px;
+  }
+  .enrol-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .enrol-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .enrol-body {
+    font-size: 9px;
+    color: #777;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    letter-spacing: 0.5px;
+  }
+  .enrol-primary {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    padding: 12px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .enrol-secondary {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    color: #555;
+    padding: 11px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .enrol-defer {
+    font-size: 8px;
+    color: #bbb;
+    letter-spacing: 1px;
+    text-decoration: underline;
+    text-align: center;
+  }
+  .enrol-badge {
+    background: #fff3e0;
+    border-left: 3px solid #C4922A;
+    padding: 6px 10px;
+    border-radius: 0 3px 3px 0;
+    font-size: 8px;
+    color: #7a4500;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+    width: 100%;
+  }
+
+  /* 5. SMS OTP */
+  .screen-otp {
+    height: 100%;
+    background: #C4922A;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px 20px;
+  }
+  .otp-back {
+    font-size: 18px;
+    color: #2a1800;
+    margin-bottom: 20px;
+  }
+  .otp-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #2a1800;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .otp-sub {
+    font-size: 8px;
+    color: rgba(60,30,0,0.7);
+    letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .otp-sub strong { color: #2a1800; }
+  .otp-boxes {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .otp-box {
+    width: 28px; height: 36px;
+    background: rgba(255,255,255,0.3);
+    border: 1.5px solid rgba(60,30,0,0.4);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2a1800;
+  }
+  .otp-box.filled { background: rgba(255,255,255,0.6); }
+  .otp-box.active { border-color: #2a1800; background: rgba(255,255,255,0.5); }
+  .otp-timer {
+    text-align: center;
+    font-size: 8px;
+    color: rgba(60,30,0,0.6);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .otp-resend {
+    text-align: center;
+    font-size: 8px;
+    color: #2a1800;
+    letter-spacing: 1px;
+    text-decoration: underline;
+    margin-bottom: auto;
+  }
+
+  /* 6. Face ID system sheet */
+  .screen-faceid {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 20px;
+  }
+  .faceid-sheet {
+    width: 100%;
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 16px;
+    margin-bottom: 12px;
+  }
+  .faceid-logo {
+    width: 44px; height: 44px;
+    background: #111;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .faceid-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+  .faceid-sub {
+    font-size: 8px;
+    color: #777;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+  .faceid-icon-big {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+  .faceid-scanning {
+    font-size: 8px;
+    color: #2563eb;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .faceid-cancel {
+    font-size: 9px;
+    color: #2563eb;
+    letter-spacing: 1px;
+  }
+  .faceid-note {
+    font-size: 8px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    padding: 0 10px;
+  }
+
+  /* 7. Success */
+  .screen-success {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 22px;
+  }
+  .success-check {
+    width: 60px; height: 60px;
+    background: #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  .success-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .success-body {
+    font-size: 9px;
+    color: #888;
+    text-align: center;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+    margin-bottom: 24px;
+  }
+  .trust-card {
+    width: 100%;
+    border: 1.5px solid #eee;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .trust-card-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 4px;
+  }
+  .trust-card-body {
+    font-size: 8px;
+    color: #888;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+  }
+  .trust-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .trust-no {
+    flex: 1;
+    border: 1.5px solid #ddd;
+    padding: 10px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 7px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #777;
+  }
+  .trust-yes {
+    flex: 1;
+    background: #111;
+    padding: 10px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 7px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* 8. Step-up */
+  .screen-stepup {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px 20px;
+  }
+  .stepup-icon {
+    width: 44px; height: 44px;
+    background: #fff3e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 14px auto 16px;
+  }
+  .stepup-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .stepup-sub {
+    font-size: 8px;
+    color: #888;
+    text-align: center;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+    margin-bottom: 20px;
+  }
+  .stepup-badge {
+    background: #fff8f0;
+    border: 1px solid #f0d5aa;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .stepup-badge .icon { font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+  .stepup-badge .text { font-size: 8px; color: #7a4500; line-height: 1.6; letter-spacing: 0.3px; }
+  .stepup-primary {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    padding: 12px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .stepup-sms {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    color: #555;
+    padding: 11px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: auto;
+  }
+
+  /* 9. Security Settings */
+  .screen-settings {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .settings-header {
+    background: #fff;
+    padding: 14px 14px 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .settings-back {
+    font-size: 9px;
+    color: #C4922A;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .settings-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #111;
+  }
+  .settings-body {
+    flex: 1;
+    overflow: hidden;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .settings-section-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 6px;
+  }
+  .settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .settings-row .left { display: flex; flex-direction: column; gap: 2px; }
+  .settings-row .row-label { font-size: 9px; font-weight: 600; color: #111; letter-spacing: 0.5px; }
+  .settings-row .row-sub { font-size: 7px; color: #aaa; letter-spacing: 0.3px; }
+  .settings-row .right { font-size: 8px; color: #C4922A; font-weight: 600; letter-spacing: 0.5px; }
+  .settings-row .badge-green {
+    background: #e6f9ee;
+    color: #1a7a3f;
+    font-size: 7px;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .sign-in-entry {
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sie-left .sie-device { font-size: 9px; font-weight: 600; color: #111; }
+  .sie-left .sie-details { font-size: 7px; color: #aaa; letter-spacing: 0.3px; margin-top: 2px; }
+  .sie-revoke {
+    font-size: 7px;
+    color: #e53e3e;
+    letter-spacing: 0.5px;
+    border: 1px solid #fecaca;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .sie-current {
+    font-size: 7px;
+    color: #aaa;
+    letter-spacing: 0.5px;
+  }
+  .settings-danger {
+    font-size: 8px;
+    color: #e53e3e;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 0;
+    border-top: 1px solid #fee2e2;
+  }
+
+  /* 10. Recovery */
+  .screen-recovery {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px 20px;
+  }
+  .recovery-icon {
+    width: 50px; height: 50px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 14px auto 16px;
+  }
+  .recovery-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .recovery-sub {
+    font-size: 8px;
+    color: #888;
+    text-align: center;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+    margin-bottom: 18px;
+  }
+  .recovery-steps {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .rec-step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .rec-num {
+    width: 18px; height: 18px;
+    background: #C4922A;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rec-text { font-size: 8px; color: #555; line-height: 1.6; letter-spacing: 0.3px; }
+  .rec-text strong { color: #111; }
+  .recovery-cta {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    padding: 12px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .recovery-link {
+    text-align: center;
+    font-size: 8px;
+    color: #C4922A;
+    letter-spacing: 1px;
+    text-decoration: underline;
+  }
+
+  /* 11. Lockout */
+  .screen-lockout {
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 22px;
+  }
+  .lockout-icon {
+    font-size: 44px;
+    margin-bottom: 18px;
+  }
+  .lockout-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .lockout-sub {
+    font-size: 8px;
+    color: #888;
+    text-align: center;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+    margin-bottom: 20px;
+  }
+  .lockout-timer {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  .lockout-timer .timer-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 2px;
+  }
+  .lockout-timer .timer-label {
+    font-size: 8px;
+    color: #aaa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .lockout-note {
+    font-size: 8px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+  }
+
+  /* Flow connector line */
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 10px 0 6px;
+  }
+  .conn-line { flex: 1; height: 1px; background: #333; max-width: 180px; }
+  .conn-arrow { color: #555; font-size: 14px; }
+
+  /* Legend */
+  .legend {
+    background: #222;
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 860px;
+    margin: 50px auto 0;
+  }
+  .legend h3 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #C4922A;
+    margin-bottom: 12px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .legend-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .legend-dot {
+    width: 6px; height: 6px;
+    background: #C4922A;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .legend-text { font-size: 8px; color: #888; line-height: 1.5; letter-spacing: 0.3px; }
+  .legend-text strong { color: #ddd; }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Wheely — Passenger iOS 2FA</h1>
+<p class="page-subtitle">Product Wireframes · Two-Factor Authentication · Req. #1–10</p>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FLOW A: ENROLMENT
+════════════════════════════════════════════════════════════ -->
+<div class="flow-label">Flow A — Enrolment (First launch post-update · Req. #1 #2 #8)</div>
+<div class="flow-row">
+
+  <!-- A1: Existing splash (reference) -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time">21:33</span><span class="icons">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-splash">
+        <div class="splash-img"></div>
+        <div class="splash-text">
+          <h2>Trusted Chauffeurs<br>for Discerning<br>Travellers</h2>
+          <p>Experience Wheely</p>
+          <div class="splash-down">⬇</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">A1 · Splash (existing)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- A2: Sign in (existing) -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time">21:35</span><span class="icons">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-signin">
+        <div class="si-title">Sign In or Create<br>Your Account</div>
+        <div class="si-input">
+          <span class="code">+44 ∨</span>
+          <div class="divider-v"></div>
+          <input-mock>Phone Number</input-mock>
+        </div>
+        <div class="si-terms">By signing up, I agree to the <u>Terms &amp; Conditions</u> and <u>Privacy Policy</u></div>
+        <div class="btn-continue active">Continue</div>
+      </div>
+    </div>
+    <div class="screen-label">A2 · Sign In (existing)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- A3: Enrolment prompt -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar" style="background:#fff;"><span class="time" style="color:#111">21:35</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-enrol">
+        <div class="enrol-top">
+          <div class="enrol-icon">🔒</div>
+          <div class="enrol-title">Secure Your Account</div>
+          <div class="enrol-badge">
+            ⚠ We're adding an extra layer of protection. Add a second factor so only you can access your journeys, payments, and saved addresses.
+          </div>
+          <div class="enrol-body">
+            Choose how you'd like to verify your identity. Face ID is instant and phishing-resistant.
+          </div>
+          <div class="enrol-primary">
+            <span>🆔</span> Use Face ID
+          </div>
+          <div class="enrol-secondary">Use Phone Number (SMS)</div>
+          <div class="enrol-defer">Remind me later</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">A3 · Enrolment Prompt (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- A4: Face ID system sheet -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:35</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-faceid">
+        <div style="font-size:11px;color:#111;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:6px;margin-top:10px;">Save a Passkey</div>
+        <div style="font-size:8px;color:#888;text-align:center;letter-spacing:0.3px;line-height:1.5;margin-bottom:10px;">iOS native Face ID sheet (system UI)</div>
+        <div class="faceid-sheet">
+          <div class="faceid-logo">W</div>
+          <div class="faceid-title">Wheely wants to save a passkey for your account</div>
+          <div class="faceid-sub">Passkeys are stored in iCloud Keychain and are available across your Apple devices.</div>
+          <div class="faceid-icon-big">🆔</div>
+          <div class="faceid-scanning">Scanning…</div>
+          <div class="faceid-cancel">Cancel</div>
+        </div>
+        <div class="faceid-note">Your biometric data never leaves your device and is never shared with Wheely.</div>
+      </div>
+    </div>
+    <div class="screen-label">A4 · Face ID Sheet (iOS native)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- A5: Success + Trust device -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:35</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-success">
+        <div class="success-check">✓</div>
+        <div class="success-title">Account Secured</div>
+        <div class="success-body">Face ID is set up. Your account, journey history, and payment details are now protected.</div>
+        <div class="trust-card">
+          <div class="trust-card-title">Trust this device?</div>
+          <div class="trust-card-body">Skip verification on this iPhone for 30 days. Don't trust shared or work devices.</div>
+        </div>
+        <div class="trust-actions">
+          <div class="trust-no">Skip</div>
+          <div class="trust-yes">Trust for 30 days</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">A5 · Success + Trust Prompt (NEW)</div>
+  </div>
+
+</div><!-- /flow-row A -->
+
+<!-- SMS sub-path -->
+<div class="flow-label" style="margin-top:20px;font-size:9px;color:#666;">Flow A (alt) — SMS Path from A3 · Req. #2</div>
+<div class="flow-row">
+
+  <!-- A3b: SMS confirm number -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time">21:36</span><span class="icons">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-otp">
+        <div class="otp-back">‹</div>
+        <div class="otp-title">Confirm Your<br>Phone Number</div>
+        <div class="otp-sub">We'll send a 6-digit code to <strong>+44 7795 ··· 569</strong> to verify it's yours.</div>
+        <div class="si-input" style="background:rgba(255,255,255,0.2);margin-bottom:20px;">
+          <span class="code">+44 ∨</span>
+          <div class="divider-v"></div>
+          <input-mock style="color:rgba(60,30,0,0.8);font-weight:600;">7795 ··· 569</input-mock>
+        </div>
+        <div class="btn-continue active" style="margin-top:0;">Send Code</div>
+      </div>
+    </div>
+    <div class="screen-label">A3b · Confirm Number (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- A4b: OTP entry -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time">21:36</span><span class="icons">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-otp">
+        <div class="otp-back">‹</div>
+        <div class="otp-title">Enter the Code<br>We Sent You</div>
+        <div class="otp-sub">A 6-digit code was sent to <strong>+44 7795 ··· 569</strong>. It expires in 10 minutes. Check your messages.</div>
+        <div class="otp-boxes">
+          <div class="otp-box filled">3</div>
+          <div class="otp-box filled">8</div>
+          <div class="otp-box filled">4</div>
+          <div class="otp-box active"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+        </div>
+        <div class="otp-timer">Code expires in 07:42</div>
+        <div class="otp-resend">Resend code</div>
+        <div style="margin-top:10px;font-size:7px;color:rgba(60,30,0,0.5);text-align:center;letter-spacing:0.3px;">Supports iOS autofill from Messages</div>
+      </div>
+    </div>
+    <div class="screen-label">A4b · OTP Entry (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- A5b: same success screen -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:37</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-success">
+        <div class="success-check">✓</div>
+        <div class="success-title">Account Secured</div>
+        <div class="success-body">SMS verification is set up. You'll receive a code when we need to confirm it's you.</div>
+        <div class="trust-card">
+          <div class="trust-card-title">Trust this device?</div>
+          <div class="trust-card-body">Skip verification on this iPhone for 30 days. Don't trust shared or work devices.</div>
+        </div>
+        <div class="trust-actions">
+          <div class="trust-no">Skip</div>
+          <div class="trust-yes">Trust for 30 days</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">A5b · Success (SMS path)</div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FLOW B: RISK-BASED STEP-UP
+════════════════════════════════════════════════════════════ -->
+<div class="flow-label">Flow B — Risk-Based Step-Up at Sign-In (Req. #3 #4 #5)</div>
+<div class="flow-row">
+
+  <!-- B1: Sign in existing -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time">21:35</span><span class="icons">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-signin">
+        <div class="si-title">Sign In or Create<br>Your Account</div>
+        <div class="si-input">
+          <span class="code">+44 ∨</span>
+          <div class="divider-v"></div>
+          <input-mock>Phone Number</input-mock>
+        </div>
+        <div class="si-terms">By signing up, I agree to the <u>Terms &amp; Conditions</u> and <u>Privacy Policy</u></div>
+        <div class="btn-continue active">Continue</div>
+        <div style="font-size:7px;color:rgba(60,30,0,0.4);text-align:center;margin-top:10px;letter-spacing:0.5px;">Risk engine running silently in background</div>
+      </div>
+    </div>
+    <div class="screen-label">B1 · Sign In (risk check silent)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- B2: Step-up challenge -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:35</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-stepup">
+        <div class="stepup-icon">🔔</div>
+        <div class="stepup-title">We Noticed<br>Something New</div>
+        <div class="stepup-sub">This sign-in is from a device or location we haven't seen before. Please confirm it's you before we continue.</div>
+        <div class="stepup-badge">
+          <div class="icon">📍</div>
+          <div class="text">Sign-in detected from <strong>Dubai, UAE</strong> · different from your usual London location · 5,500 km away</div>
+        </div>
+        <div class="stepup-primary">
+          <span>🆔</span> Verify with Face ID
+        </div>
+        <div class="stepup-sms">Use SMS Code Instead</div>
+        <div style="margin-top:10px;font-size:8px;color:#aaa;text-align:center;letter-spacing:0.3px;">Not you? <span style="color:#C4922A;text-decoration:underline;">Secure my account</span></div>
+      </div>
+    </div>
+    <div class="screen-label">B2 · Step-Up Challenge (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- B3: Face ID (system) -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:35</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-faceid">
+        <div style="font-size:11px;color:#111;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:6px;margin-top:10px;">Verify with Passkey</div>
+        <div style="font-size:8px;color:#888;text-align:center;letter-spacing:0.3px;line-height:1.5;margin-bottom:10px;">iOS native system UI — no Wheely branding needed</div>
+        <div class="faceid-sheet">
+          <div class="faceid-logo">W</div>
+          <div class="faceid-title">Sign in to Wheely</div>
+          <div class="faceid-sub">Use your passkey for nanda···raj@gmail.com to sign in.</div>
+          <div class="faceid-icon-big">🆔</div>
+          <div class="faceid-scanning">Authenticating…</div>
+          <div class="faceid-cancel">Cancel</div>
+        </div>
+        <div class="faceid-note">Instant · phishing-resistant · no code to type</div>
+      </div>
+    </div>
+    <div class="screen-label">B3 · Face ID Verification</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- B4: Trust device prompt then home -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:35</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-success">
+        <div class="success-check" style="background:#C4922A;">✓</div>
+        <div class="success-title">Identity Confirmed</div>
+        <div class="success-body">Welcome back. Your sign-in from Dubai has been verified and the session is now active.</div>
+        <div class="trust-card">
+          <div class="trust-card-title">Trust this device?</div>
+          <div class="trust-card-body">Avoid future challenges on this iPhone for 30 days. Only tick for personal devices.</div>
+        </div>
+        <div class="trust-actions">
+          <div class="trust-no">Not a personal device</div>
+          <div class="trust-yes">Trust 30 days</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">B4 · Verified + Trust (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- B5: Home screen -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:36</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-home">
+        <div class="home-nav">
+          <div class="menu">≡</div>
+          <div class="brand">Wheely</div>
+          <div class="spacer"></div>
+        </div>
+        <div class="map-area">
+          <div class="map-road"></div>
+          <div class="map-eta">4<span>MIN</span></div>
+          <div class="map-pin"></div>
+        </div>
+        <div class="home-bottom">
+          <div class="pickup-label">⊙ Pickup</div>
+          <div class="pickup-addr">5 Heartwell Ave</div>
+          <div class="pickup-post">E16 1RW</div>
+          <div class="service-tabs">
+            <div class="svc active">Business</div>
+            <div class="svc">First</div>
+            <div class="svc">SUV</div>
+            <div class="svc">XL</div>
+          </div>
+          <div class="btn-black">Continue</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">B5 · Home (existing)</div>
+  </div>
+
+</div><!-- /flow-row B -->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FLOW C: SECURITY SETTINGS & RECOVERY
+════════════════════════════════════════════════════════════ -->
+<div class="flow-label">Flow C — Security Settings · Recovery · Lockout (Req. #6 #7 #9)</div>
+<div class="flow-row">
+
+  <!-- C1: Security settings -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:40</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-settings">
+        <div class="settings-header">
+          <div class="settings-back">‹ Account</div>
+          <div class="settings-title">Security</div>
+        </div>
+        <div class="settings-body">
+          <div>
+            <div class="settings-section-label">Second Factor</div>
+            <div class="settings-row">
+              <div class="left">
+                <div class="row-label">Face ID (Passkey)</div>
+                <div class="row-sub">iCloud Keychain · active</div>
+              </div>
+              <div class="right"><span class="badge-green">Active</span></div>
+            </div>
+            <div class="settings-row">
+              <div class="left">
+                <div class="row-label">Phone Number (SMS)</div>
+                <div class="row-sub">+44 7795 ··· 569</div>
+              </div>
+              <div class="right">Change</div>
+            </div>
+          </div>
+          <div>
+            <div class="settings-section-label">Trusted Devices</div>
+            <div class="sign-in-entry">
+              <div class="sie-left">
+                <div class="sie-device">📱 iPhone 15 Pro — This device</div>
+                <div class="sie-details">London · Trusted 3 May 2026 · expires 2 Jun</div>
+              </div>
+              <div class="sie-current">Current</div>
+            </div>
+            <div class="sign-in-entry">
+              <div class="sie-left">
+                <div class="sie-device">📱 iPhone 13 — Personal</div>
+                <div class="sie-details">London · Trusted 1 Apr 2026 · expires 1 May</div>
+              </div>
+              <div class="sie-revoke">Revoke</div>
+            </div>
+          </div>
+          <div>
+            <div class="settings-section-label">Recent Sign-ins (last 30 days)</div>
+            <div class="sign-in-entry">
+              <div class="sie-left">
+                <div class="sie-device">London · iPhone 15 Pro</div>
+                <div class="sie-details">12 May 2026, 21:35 · Trusted device</div>
+              </div>
+            </div>
+            <div class="sign-in-entry">
+              <div class="sie-left">
+                <div class="sie-device">Dubai · iPhone 15 Pro</div>
+                <div class="sie-details">8 May 2026, 14:12 · Step-up verified</div>
+              </div>
+            </div>
+          </div>
+          <div class="settings-danger">Sign out of all devices</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">C1 · Security Settings (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- C2: Recovery entry -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:41</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-recovery">
+        <div class="recovery-icon">📞</div>
+        <div class="recovery-title">Can't Access Your<br>Second Factor?</div>
+        <div class="recovery-sub">Our concierge team will verify your identity and help restore access. This process takes 24 hours to protect your account.</div>
+        <div class="recovery-steps">
+          <div class="rec-step">
+            <div class="rec-num">1</div>
+            <div class="rec-text"><strong>Request a call</strong> — our concierge team contacts you within 2 hours.</div>
+          </div>
+          <div class="rec-step">
+            <div class="rec-num">2</div>
+            <div class="rec-text"><strong>Identity verification</strong> — we'll confirm recent journeys, billing details, and account history.</div>
+          </div>
+          <div class="rec-step">
+            <div class="rec-num">3</div>
+            <div class="rec-text"><strong>Access restored</strong> — sensitive actions are locked for 24 hours as a precaution.</div>
+          </div>
+        </div>
+        <div class="recovery-cta">Request Concierge Call</div>
+        <div class="recovery-link">I remember my second factor</div>
+      </div>
+    </div>
+    <div class="screen-label">C2 · Recovery Flow (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- C3: Lockout -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:44</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-lockout">
+        <div class="lockout-icon">🔒</div>
+        <div class="lockout-title">Too Many<br>Attempts</div>
+        <div class="lockout-sub">For your security we've temporarily suspended verification on this account. Please try again after the timer expires. We've sent an email alert to your registered address.</div>
+        <div class="lockout-timer">
+          <div class="timer-val">04:58</div>
+          <div class="timer-label">Time remaining</div>
+        </div>
+        <div class="lockout-note">
+          If this wasn't you, tap below to secure your account immediately.
+          <br><br>
+          <span style="color:#C4922A;text-decoration:underline;font-size:8px;letter-spacing:1px;">Secure my account · contact concierge</span>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">C3 · Brute-Force Lockout (NEW)</div>
+  </div>
+
+  <div class="arrow">›</div>
+
+  <!-- C4: Sensitive action challenge -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="status-bar"><span class="time" style="color:#111">21:50</span><span class="icons" style="color:#111">▲ ▲ ▲  ▼ ◈</span></div>
+      <div class="screen-stepup">
+        <div style="margin-top:20px;"></div>
+        <div class="stepup-icon" style="background:#f0e8ff;">🔐</div>
+        <div class="stepup-title">Confirm Your<br>Identity</div>
+        <div class="stepup-sub">For your protection, we require verification before changing your payment method. This cannot be bypassed.</div>
+        <div class="stepup-badge">
+          <div class="icon">💳</div>
+          <div class="text">You're about to <strong>add a new payment card</strong>. Sensitive actions always require a second factor.</div>
+        </div>
+        <div class="stepup-primary">
+          <span>🆔</span> Verify with Face ID
+        </div>
+        <div class="stepup-sms">Use SMS Code</div>
+        <div style="margin-top:auto;font-size:8px;color:#aaa;text-align:center;letter-spacing:0.3px;padding-top:12px;">
+          This also applies to: email changes, password, account deletion, business admin changes.
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">C4 · Sensitive Action Challenge (NEW)</div>
+  </div>
+
+</div><!-- /flow-row C -->
+
+
+<!-- Legend -->
+<div class="legend">
+  <h3>Key Design Decisions</h3>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>Golden palette retained</strong> — OTP &amp; enrolment screens use Wheely's signature amber to feel native to the app, not a bolt-on security ceremony.</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>iOS native Face ID sheet</strong> — passkey enrolment &amp; verification use the system sheet; no custom Wheely UI reduces friction and builds trust.</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>Context-led messaging</strong> — every challenge screen states exactly why it's happening (geo-velocity, sensitive action) per the PRD's design principle (b).</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>Defer once</strong> — enrolment prompt shows "Remind me later" only on first appearance; second appearance has no defer option (per Req. #1).</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>SMS autofill</strong> — OTP entry box supports iOS QuickType autofill from Messages, keeping median auth time ≤ 8 s (Success Metric).</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>Concierge recovery</strong> — no self-service knowledge-based questions; intentionally human-mediated with 24 h cool-down (Req. #7).</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>Exponential lockout timer</strong> — visible countdown replaces vague "try again" message; 3 → 30 s, 5 → 5 min, 10 → 1 h per Req. #9.</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot"></div>
+      <div class="legend-text"><strong>Security Settings surface</strong> — trusted devices + last 30 days of sign-ins with one-tap revoke, plus sign-out-everywhere (Req. #6).</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
